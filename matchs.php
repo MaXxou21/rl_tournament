@@ -23,7 +23,8 @@
                     <div class="px-4">
                         <?php // Connexion à la base de données
                         try {
-                            $bdd = new PDO('mysql:host=localhost;dbname=RL_Winter_Tournament', '*****', '***SUPPRIME***');
+                            $config = require __DIR__ . '/config/database.php';
+                            $bdd = new PDO($config['dsn'], $config['user'], $config['password']);
                         } catch (PDOException $e) {
                             die('Erreur : ' . $e->getMessage());
                         }

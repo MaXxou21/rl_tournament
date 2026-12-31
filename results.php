@@ -21,10 +21,8 @@
 
                     <div class="mb-36">
                         <?php // On se connecte à la BDD
-                            $destinataire  =    'mysql:host=localhost;dbname=RL_Winter_Tournament;port=3306'; 
-                            $utilisateur   =    '*****';
-                            $motPasse      =    '***SUPPRIME***'; 
-                            $bdd = new PDO($destinataire, $utilisateur, $motPasse);
+                            $config = require __DIR__ . '/config/database.php';
+                            $bdd = new PDO($config['dsn'], $config['user'], $config['password']);
 
                             $sql = "SELECT * FROM results";
                             $query = $bdd->query($sql);
