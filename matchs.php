@@ -83,8 +83,8 @@
                             
                             echo '<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">';
                             foreach ($matches as $match) {
-                                $team1Name = $match['team1']['team_name'];
-                                $team2Name = $match['team2']['team_name'];
+                                $team1Name = htmlspecialchars($match['team1']['team_name'], ENT_QUOTES);
+                                $team2Name = htmlspecialchars($match['team2']['team_name'], ENT_QUOTES);
                                 
                                 if ($match['isBye']) {
                                     echo '<div class="bg-white overflow-hidden shadow rounded-lg px-4 py-4 sm:p-4 transition ease-out duration-400 hover:scale-105">';
@@ -111,7 +111,8 @@
                         <select class="w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6" id="team-selected">
                             <?php
                                 foreach ($teams as $team) {
-                                    echo "<option value='{$team['team_name']}'>{$team['team_name']}</option>";
+                                    $team_name = htmlspecialchars($team['team_name'], ENT_QUOTES);
+                                    echo "<option value='$team_name'>$team_name</option>";
                                 }
                             ?>
                         </select>

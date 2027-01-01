@@ -32,7 +32,7 @@ const teamFinder = function() {
     const randomTeam = teamsArrayWithoutSelected[Math.floor(Math.random() * teamsArrayWithoutSelected.length)];
 
     // On affiche le résultat dans le HTML
-    insertTeam.innerHTML = randomTeam;
+    insertTeam.textContent = randomTeam;
     // On supprime la classe hidden
     teamContainer.classList.remove('hidden');    
     

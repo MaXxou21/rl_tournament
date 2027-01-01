@@ -31,12 +31,12 @@
                                 $date = date("d/m/Y", strtotime($team['timestamp']));
                                 echo '<div class="bg-white overflow-hidden shadow rounded-lg px-4 py-5 sm:p-6 transition ease-out duration-400 hover:scale-105">
                                         <div class="flex justify-between">
-                                            <h2 class="text-lg leading-6 font-medium text-gray-900">'.$team['team_name'].'</h2>
+                                            <h2 class="text-lg leading-6 font-medium text-gray-900">'.htmlspecialchars($team['team_name'], ENT_QUOTES).'</h2>
                                             <p class="max-w-xl text-sm text-gray-500">'.$date.'</p>
                                         </div>
                                         <div class="flex">
-                                            <p class="text-gray-500 mr-2">'.$team['player_1'].'</p>
-                                            <p class="text-gray-500">'.$team['player_2'].'</p>
+                                            <p class="text-gray-500 mr-2">'.htmlspecialchars($team['player_1'], ENT_QUOTES).'</p>
+                                            <p class="text-gray-500">'.htmlspecialchars($team['player_2'], ENT_QUOTES).'</p>
                                         </div>
                                     </div>';
                             }

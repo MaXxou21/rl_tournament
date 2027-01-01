@@ -35,7 +35,7 @@
                                             <p class="max-w-xl text-sm text-gray-500">'.$time.'</p>
                                         </div>
                                         <div class="flex">
-                                            <p class="mr-2">'.$result['result'].'</p>
+                                            <p class="mr-2">'.htmlspecialchars($result['result'], ENT_QUOTES).'</p>
                                         </div>
                                     </div>';
                             }
